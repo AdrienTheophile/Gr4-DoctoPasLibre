@@ -48,6 +48,16 @@ public abstract class Abonnement {
         this.dateResiliation = dateResiliation;
     }
 
+    // PS+3 : vrai si l'abonnement a déjà été arrêté
+    public boolean estResilie() {
+        return dateResiliation != null;
+    }
+
+    // PS+3 : arrête l'abonnement à la date donnée
+    public void resilier(LocalDate date) {
+        this.dateResiliation = date;
+    }
+
     public boolean estActif() {
         LocalDate aujourdhui = LocalDate.now();
         boolean commence = !dateDebut.isAfter(aujourdhui);

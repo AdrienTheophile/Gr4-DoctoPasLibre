@@ -2,6 +2,7 @@ package doctopaslibre.model;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;
+import java.util.Set;
 
 public class Disponibilite {
 
@@ -37,5 +38,15 @@ public class Disponibilite {
 
     public void setHeureFin(LocalTime heureFin) {
         this.heureFin = heureFin;
+    }
+
+    // PS+1 : vrai si ce créneau tombe un des jours choisis
+    // et chevauche la plage horaire [debut, fin].
+    // Aucun jour choisi = tous les jours acceptés.
+    public boolean correspond(Set<DayOfWeek> jours, LocalTime debut, LocalTime fin) {
+        if (!jours.isEmpty() && !jours.contains(jour)) {
+            return false;
+        }
+        return heureDebut.isBefore(fin) && heureFin.isAfter(debut);
     }
 }
