@@ -2,11 +2,11 @@ package doctopaslibre.model;
 
 import java.time.LocalDateTime;
 
-public class BloquePatient {
+public class BlocagePatient {
     private LocalDateTime date;
     private String motif;
 
-    public BloquePatient(LocalDateTime date,String motif){
+    public BlocagePatient(LocalDateTime date, String motif){
         this.date=date;
         this.motif=motif;
     }

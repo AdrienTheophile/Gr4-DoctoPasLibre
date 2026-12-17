@@ -16,7 +16,7 @@ public abstract class EvenementMedical {
     }
 
     public LocalDateTime getDebut(){return this.debut;}
-    public void setDebut(LocalDateTime debut){this.debut=this.debut;}
+    public void setDebut(LocalDateTime debut){this.debut=debut;}
 
     public LocalDateTime getFin(){return this.fin;}
     public void setFin(LocalDateTime fin){this.fin=fin;}

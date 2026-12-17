@@ -1,4 +1,5 @@
 package doctopaslibre.model;
+
 import java.time.LocalDateTime;
 
 public class Patient extends Utilisateur{
@@ -9,8 +10,10 @@ public class Patient extends Utilisateur{
     private String mutuelle;
     private String iban;
     private LocalDateTime dateConsentementSante;
+    private AbonnementSantePlus abonnement;
+    private BlocagePatient blocage;
 
-    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adress, double latitude, double longitude, String numeroSecu, String mutuelle, String iban) {
+    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adress, double latitude, double longitude, String numeroSecu, String mutuelle, String iban, AbonnementSantePlus abonnement, BlocagePatient blocage) {
         super(ID,nom,prenom,email,motDePasseHash);
     }
 
@@ -35,17 +38,18 @@ public class Patient extends Utilisateur{
     public LocalDateTime getDateConsentementSante() {return this.dateConsentementSante;}
     public void setDateConsentementSante(LocalDateTime dateConsentementSante) {this.dateConsentementSante = dateConsentementSante;}
 
+    public AbonnementSantePlus getAbonnement(){return this.abonnement;}
+    public void setAbonnement(AbonnementSantePlus abonnement){this.abonnement=abonnement;}
+
+    public BlocagePatient getBlocage() {return blocage;}
+    public void setBlocage(BlocagePatient blocage) {this.blocage = blocage;}
+
     public boolean estSantePlus(){
-        return estAbonnement();
+        return abonnement!=null && abonnement.estActif();
     }
-
-
-
-
-
-
-
-
+    public boolean estBloque() {
+        return blocage != null;
+    }
 
 
 }
