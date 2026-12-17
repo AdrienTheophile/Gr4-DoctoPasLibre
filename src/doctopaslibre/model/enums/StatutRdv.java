@@ -2,7 +2,7 @@ package doctopaslibre.model.enums;
 
 public enum StatutRdv {
     PROPOSE,
-    COMFIRME,
+    CONFIRME,
     ANNULE,
     HONORE,
     MANQUE

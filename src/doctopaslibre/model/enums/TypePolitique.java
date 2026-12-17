@@ -1,6 +1,6 @@
 package doctopaslibre.model.enums;
 
-public enum Typepolitique {
+public enum TypePolitique {
     DELAI,
     BLOCAGE
 }

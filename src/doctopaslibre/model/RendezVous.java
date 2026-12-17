@@ -12,8 +12,8 @@ public class RendezVous extends EvenementMedical{
 
     public RendezVous(Patient p, Medecin m,LocalDateTime debut, LocalDateTime fin, StatutRdv statut, String motif, double tarifApplique){
         super(debut,fin,statut);
-        this.patient=patient;
-        this.medecin=medecin;
+        this.patient=p;
+        this.medecin=m;
         this.motif=motif;
         this.tarifApplique=tarifApplique;
     }

@@ -1,7 +1,7 @@
 package doctopaslibre.controller;
 import doctopaslibre.model.*;
 import doctopaslibre.model.enums.StatutRdv;
-import doctopaslibre.model.enums.Typepolitique;
+import doctopaslibre.model.enums.TypePolitique;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -26,7 +26,7 @@ public class PatientController {
         List<Medecin> resultat = new ArrayList<Medecin>();
 
         for (Medecin m : medecins) {
-            double distance = CalculDistance(longitude,latitude, m.getlongitude(),m.getLatitude());
+            double distance = CalculDistance(longitude,latitude, m.getLongitude(),m.getLatitude());
 
             if (distance <= rayon) {
                 resultat.add(m);
@@ -56,14 +56,13 @@ public class PatientController {
             return null;
         }
 
-        RendezVous rdv=new RendezVous(p,m,debut,fin,StatutRdv.COMFIRME,motif,tarifApplique);
+        RendezVous rdv=new RendezVous(p,m,debut,fin,StatutRdv.CONFIRME,motif,tarifApplique);
         rendezVous.add(rdv);
         return rdv;
     }
 
     //afficher tous les rdv
-    public List<RendezVous> consulterMesRendezVous(
-            Patient p, List<RendezVous> rendezVous) {
+    public List<RendezVous> consulterMesRendezVous(Patient p) {
 
         List<RendezVous> resultat = new ArrayList<>();
 
@@ -89,7 +88,7 @@ public class PatientController {
         LocalDate dateFin=dateDebut.plusMonths(1);
         double tarifMensuel=14.99;
 
-        AbonnementSantePlus abonnement = new AbonnementSantePlus(dateDebut, dateFin, tarifMensuel,null);
+        AbonnementSantePlus abonnement = new AbonnementSantePlus(dateDebut, dateFin, tarifMensuel);
 
         //mettre à jour le statut de l'abonnement
         p.setAbonnement(abonnement);
@@ -110,7 +109,7 @@ public class PatientController {
             return false;
         }
 
-        if (rdv.getStatut() != StatutRdv.PROPOSE&&rdv.getStatut() != StatutRdv.COMFIRME) {
+        if (rdv.getStatut() != StatutRdv.PROPOSE&&rdv.getStatut() != StatutRdv.CONFIRME) {
             return false;
         }
 
@@ -120,11 +119,11 @@ public class PatientController {
 
         if (maintenant.isAfter(limite)) {
 
-            if (politique.getType() == Typepolitique.DELAI) {
+            if (politique.getType() == TypePolitique.DELAI) {
                 return false;
             }
 
-            if (politique.getType() == Typepolitique.BLOCAGE) {
+            if (politique.getType() == TypePolitique.BLOCAGE) {
 
                 BlocagePatient blocage = new BlocagePatient(
                         maintenant,

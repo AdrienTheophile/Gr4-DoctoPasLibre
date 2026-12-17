@@ -51,5 +51,8 @@ public class Patient extends Utilisateur{
         return blocage != null;
     }
 
+    @Override
+    public String getType(){return "Patient";}
+
 
 }
