@@ -21,7 +21,7 @@ public class PatientController {
         List<Medecin> resultat = new ArrayList<Medecin>();
 
         for (Medecin m : medecins) {
-            double distance = CalculDistance(latitude, longitude, m.getLatitude(), m.getlongitute());
+            double distance = CalculDistance(latitude, longitude, m.getLatitude(), m.getlongitude());
 
             if (distance <= rayon) {
                 resultat.add(m);
@@ -32,7 +32,7 @@ public class PatientController {
     }
     //us.ps2/3 prendre rdv et renseigner la raison de consultation
     public RendezVous prendreRdv(Patient p, Medecin m,LocalDateTime debut, LocalDateTime fin, String motif, double tarifApplique){
-
+        //verifier si patient ete bloque
         if (p.estBloque()){
             return null;
         }
@@ -51,7 +51,24 @@ public class PatientController {
 
 
     //us.ps5
-    public boolean abonnerSantePlus()
+    public boolean abonnerSantePlus(Patient p){
+
+        if (p.estSantePlus()){
+            return false;
+        }
+
+        LocalDateTime dateDebut=LocalDateTime.now();
+        LocalDateTime dateFin=dateDebut.plusMonths(1);
+        double traifMensuel=14.99;
+
+        AbonnementSantePlus abonnement = new AbonnementSantePlus(dateDebut, dateFin, tarifMensuel,null);
+
+        //mettre à jour le statut de l'abonnement
+
+
+        return true;
+
+    }
 
     //us.ps6 annuler rdv
     public boolean annulerRdv(Patient p,RendezVous rdv){

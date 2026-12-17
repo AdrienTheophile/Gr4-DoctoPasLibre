@@ -4,13 +4,13 @@ import java.time.LocalDateTime;
 public class Patient extends Utilisateur{
     private String adress;
     private double latitude;
-    private double longitute;
+    private double longitude;
     private String numeroSecu;
     private String mutuelle;
     private String iban;
     private LocalDateTime dateConsentementSante;
 
-    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adress, double latitude, double longitute, String numeroSecu, String mutuelle, String iban) {
+    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adress, double latitude, double longitude, String numeroSecu, String mutuelle, String iban) {
         super(ID,nom,prenom,email,motDePasseHash);
     }
 
@@ -20,8 +20,8 @@ public class Patient extends Utilisateur{
     public double getLatitude() {return this.latitude;}
     public void setLatitude(double latitude){this.latitude=latitude;}
 
-    public void setlongitute(double longtitude) {this.longitute=longtitude;}
-    public double getlongitute(){return this.longitute;}
+    public void setlongitute(double longtitude) {this.longitude=longtitude;}
+    public double getlongitute(){return this.longitude;}
 
     public String getNumeroSecu() {return this.numeroSecu;}
     public void setNumeroSecu(String numeroSecu) {this.numeroSecu = numeroSecu;}
