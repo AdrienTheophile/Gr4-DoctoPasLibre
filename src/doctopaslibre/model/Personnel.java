@@ -1,10 +1,10 @@
 package doctopaslibre.model;
 
+import doctopaslibre.model.enums.StatutVerification;
+
 public class Personnel {
     private String numeroRpps;
     private String adresse;
-    private double latitude;
-    private double longitude;
     private String iban;
     private StatutVerification statut;
     private double tarifConsultation;
@@ -12,13 +12,10 @@ public class Personnel {
 
     // Constructeurs
     public Personnel(String numeroRpps, String adresse,
-                 double latitude, double longitude,
                  double tarifConsultation, int dureeConsultationMin) {
 
     this.numeroRpps = numeroRpps;
     this.adresse = adresse;
-    this.latitude = latitude;
-    this.longitude = longitude;
     this.tarifConsultation = tarifConsultation;
     this.dureeConsultationMin = dureeConsultationMin;
     this.statut = StatutVerification.EN_ATTENTE;
@@ -37,24 +34,28 @@ public class Personnel {
         this.adresse = adresse;
     }
 
-    public double getLatitude() {
-        return latitude;
+    public String getIban() {
+        return iban;
     }
 
-    public void setLatitude(double latitude) {
-        this.latitude = latitude;
-    }
+    // Vérification de l'IBAN avant de le définir
+    public void setIban(String iban) {
+    
+        iban = iban.replace(" ", "");
 
-    public double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(double longitude) {
-        this.longitude = longitude;
+        if (iban.matches("FR[0-9]{12}[A-Z0-9]{11}[0-9]{2}")) {
+            this.iban = iban;
+        } else {
+            System.out.println("Format IBAN invalide");
+        }
+    
     }
 
     public StatutVerification getStatut() {
         return statut;
+    }
+    public void setStatut(StatutVerification statut) {
+        this.statut = statut;
     }
     
     public double getTarifConsultation() {
