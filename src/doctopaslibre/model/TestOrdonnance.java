@@ -7,8 +7,10 @@ public class TestOrdonnance {
     public static void main(String[] args) {
 
         Medecin medecin = new Medecin(
-            "12345678901", "Toulouse", 30.0, 20
-        );
+    1, "Martin", "Jean",
+    "medecin@example.com",
+    "12345678901", "Toulouse", 30.0, 20
+);
 
         Patient patient = new Patient(
             1, "Dupont", "Paul",
