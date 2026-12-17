@@ -11,14 +11,14 @@ public abstract class Personnel extends Utilisateur {
     private double tarifConsultation;
     private int dureeConsultationMin;
 
-    public Personnel(int id, String rpps, String nom, String prenom, String email) {
-        super(id, nom, prenom, email);
+    public Personnel(int id, String rpps, String nom, String prenom, String email, String motDePasse) {
+        super(id, nom, prenom, email, motDePasse);
         this.numeroRpps = rpps;
         this.statut = StatutVerification.EN_ATTENTE;
     }
 
-    public Personnel(int id, String rpps, String nom, String prenom, String email, String adresse) {
-        super(id, nom, prenom, email);
+    public Personnel(int id, String rpps, String nom, String prenom, String email, String adresse, String motDePasse) {
+        super(id, nom, prenom, email, motDePasse);
         this.numeroRpps = rpps;
         this.adresse = adresse;
         this.statut = StatutVerification.EN_ATTENTE;
@@ -49,6 +49,7 @@ public abstract class Personnel extends Utilisateur {
 
         else 
             System.out.println("Format IBAN invalide");
+        
     }
     
     public StatutVerification getStatut() {

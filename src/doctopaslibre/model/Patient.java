@@ -12,8 +12,8 @@ public class Patient extends Utilisateur {
     private String numeroSecu;
     private LocalDateTime dateConsentementSante;
 
-    public Patient( int id, String nom, String prenom, String email) {
-        super(id, nom, prenom, email);
+    public Patient(int id, String nom, String prenom, String email, String motDePasse) {
+        super(id, nom, prenom, email, motDePasse);
     }
 
     public String getAdresse() {
@@ -81,6 +81,5 @@ public class Patient extends Utilisateur {
     public String getType() {
         return "Patient";
     }
-
 
 }
