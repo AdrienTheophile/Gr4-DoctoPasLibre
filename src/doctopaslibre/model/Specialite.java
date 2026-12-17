@@ -1,6 +1,10 @@
 package doctopaslibre.model;
 
-public class Specialite {
+import doctopaslibre.model.enums.Orientation;
+import java.util.List;
+
+public abstract class Specialite {
+
     private String code;
     private String libelle;
 
@@ -16,4 +20,6 @@ public class Specialite {
     public String getLibelle() {
         return this.libelle;
     }
+
+    public abstract List<Orientation> orientationsPossibles();
 }
