@@ -54,7 +54,7 @@ public class Patient extends Utilisateur{
         return blocage != null;
     }
 
-    public List<DocumentMedical> getDocument(){return documents;}
+    public List<DocumentMedical> getDocuments(){return documents;}
     public void ajouterDocument(DocumentMedical document){documents.add(document);}
 
     @Override
