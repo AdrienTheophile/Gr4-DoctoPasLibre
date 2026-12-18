@@ -6,34 +6,53 @@ import doctopaslibre.view.MainFrame;
 import java.util.List;
 import java.util.Scanner;
 
+/*
+ * Contrôleur principal reliant la vue Swing aux contrôleurs métier.
+ */
 public class AppController {
 
     private final MainFrame mainFrame;
+    private final CompteController compteController;
 
-    // Constructeur du controller principal
-    public AppController(MainFrame mainFrame) {
+    public AppController(MainFrame mainFrame, CompteController compteController) {
         this.mainFrame = mainFrame;
+        this.compteController = compteController;
     }
 
-    // Gestion de l'interface graphique
-    public void afficherEcran(String nomEcran) {
-        // mainFrame.afficherEcran(nomEcran);
+    public CompteController getCompteController() {
+        return compteController;
     }
 
-    // Ouvrir l'espace du medecin
-    public void ouvrirEspaceMedecin(Medecin medecin,
-                                   List<Patient> patients) {
+    public void afficherAccueil() {
+        mainFrame.afficherEcran(MainFrame.ECRAN_ACCUEIL);
+    }
 
-        Scanner scanner = new Scanner(System.in);
+    public void afficherInscription() {
+        mainFrame.afficherEcran(MainFrame.ECRAN_INSCRIPTION);
+    }
 
-        // Creer le controller avec la liste des patients
-        MedecinController controller = new MedecinController(
-            medecin,
-            scanner,
-            patients
-        );
+    public void afficherConnexion() {
+        mainFrame.afficherEcran(MainFrame.ECRAN_CONNEXION);
+    }
 
-        // Lancer le menu principal du medecin
-        controller.menuMedecin();
+    public void afficherEspaceConnecte() {
+        mainFrame.rafraichirEspaceConnecte();
+        mainFrame.afficherEcran(MainFrame.ECRAN_ESPACE_CONNECTE);
+    }
+
+    /*
+     * Affiche le profil de l'utilisateur connecté
+     */
+    public void afficherProfil() {
+        mainFrame.rafraichirProfil();
+        mainFrame.afficherEcran(MainFrame.ECRAN_PROFIL);
+    }
+
+    /*
+     * Actualise l'écran après déconnexion
+     */
+    public void deconnecter() {
+        compteController.deconnecter();
+        afficherAccueil();
     }
 }

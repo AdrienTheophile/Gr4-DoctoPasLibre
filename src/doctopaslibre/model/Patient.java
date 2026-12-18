@@ -1,58 +1,85 @@
 package doctopaslibre.model;
+
 import java.time.LocalDateTime;
 
-public class Patient extends Utilisateur{
-    private String adress;
+public class Patient extends Utilisateur {
+
+    private String adresse;
     private double latitude;
-    private double longitute;
-    private String numeroSecu;
+    private double longitude;
     private String mutuelle;
-    private String iban;
+    private String iban; 
+    private String numeroSecu;
     private LocalDateTime dateConsentementSante;
 
-    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adress, double latitude, double longitute, String numeroSecu, String mutuelle, String iban) {
-        super(ID, nom, prenom, email);
-        this.setMdpHash(motDePasseHash);
+    public Patient(int id, String nom, String prenom, String email, String motDePasse) {
+        super(id, nom, prenom, email, motDePasse);
     }
 
-    public String getAdress(){return this.adress;}
-    public void setAdress(String adress){this.adress=adress;}
+    public String getAdresse() {
+        return adresse;
+    }
 
-    public double getLatitude() {return this.latitude;}
-    public void setLatitude(double latitude){this.latitude=latitude;}
+    public void setAdresse(String adresse) {
+        this.adresse = adresse;
+    }
 
-    public void setlongitute(double longtitude) {this.longitute=longtitude;}
-    public double getlongitute(){return this.longitute;}
+    public double getLatitude() {
+        return latitude;
+    }
 
-    public String getNumeroSecu() {return this.numeroSecu;}
-    public void setNumeroSecu(String numeroSecu) {this.numeroSecu = numeroSecu;}
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
+    }
 
-    public String getMutuelle() {return this.mutuelle;}
-    public void setMutuelle(String mutuelle) {this.mutuelle = mutuelle;}
+    public double getLongitude() {
+        return longitude;
+    }
 
-    public String getIban() {return this.iban;}
-    public void setIban(String iban) {this.iban = iban;}
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
+    }
 
-    public LocalDateTime getDateConsentementSante() {return this.dateConsentementSante;}
-    public void setDateConsentementSante(LocalDateTime dateConsentementSante) {this.dateConsentementSante = dateConsentementSante;}
+    public String getMutuelle() {
+        return mutuelle;
+    }
 
+    public void setMutuelle(String mutuelle) {
+        this.mutuelle = mutuelle;
+    }
+
+    public String getIban() {
+        return iban;
+    }
+
+    public void setIban(String iban) {
+        this.iban = iban;
+    }
+
+    public String getNumeroSecu() {
+        return numeroSecu;
+    }
+
+    public void setNumeroSecu(String numeroSecu) {
+        this.numeroSecu = numeroSecu;
+    }
+
+    public LocalDateTime getDateConsentementSante() {
+        return dateConsentementSante;
+    }
+
+    public void setDateConsentementSante(LocalDateTime dateConsentementSante) {
+        this.dateConsentementSante = dateConsentementSante;
+    }
+
+    // dit si un patient est patient+ ou non
     public boolean estSantePlus() {
-    throw new UnsupportedOperationException(
-        "Abonnement pas encore integre"
-    );}
+        return false;
+    }
 
     @Override
     public String getType() {
-        return "Patient";}
+        return "Patient";
     }
 
-
-
-
-
-
-
-
-
-
-
+}

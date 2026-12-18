@@ -2,67 +2,28 @@
 package doctopaslibre;
 
 import doctopaslibre.controller.AppController;
-import doctopaslibre.model.Medecin;
-import doctopaslibre.model.Patient;
-import java.util.ArrayList;
-import java.util.List;
+import doctopaslibre.controller.CompteController;
+import doctopaslibre.view.MainFrame;
+
+import javax.swing.SwingUtilities;
 
 public class App {
 
     public static void main(String[] args) {
 
-        // Creer un medecin fictif
-        Medecin medecin = new Medecin(
-            1,
-            "Martin",
-            "Jean",
-            "medecin@example.com",
-            "12345678901",
-            "Toulouse",
-            30.0,
-            20
-        );
+        SwingUtilities.invokeLater(() -> {
+            CompteController compteController = new CompteController();
 
-        // Creer un premier patient fictif
-        Patient patient1 = new Patient(
-            2,
-            "Dupont",
-            "Marie",
-            "patient1@example.com",
-            "mdp",
-            "Toulouse",
-            0.0,
-            0.0,
-            "FICTIF1",
-            "Mutuelle fictive",
-            null
-        );
+            //création du modératuer par défaut
+            compteController.creerModerateur("Admin", "Modo", "modo@doctopaslibre.fr", "Admin1234!");
 
-        // Creer un deuxieme patient fictif
-        Patient patient2 = new Patient(
-            3,
-            "Bernard",
-            "Paul",
-            "patient2@example.com",
-            "mdp",
-            "Toulouse",
-            0.0,
-            0.0,
-            "FICTIF2",
-            "Mutuelle fictive",
-            null
-        );
+            MainFrame mainFrame = new MainFrame();
+            AppController appController = new AppController(mainFrame, compteController);
 
-        // Creer la liste des patients
-        List<Patient> patients = new ArrayList<>();
+            mainFrame.setController(appController);
+            mainFrame.setVisible(true);
+        });
 
-        patients.add(patient1);
-        patients.add(patient2);
+    }        
 
-        // Creer le controller principal sans interface graphique
-        AppController controller = new AppController(null);
-
-        // Lancer l'espace du medecin
-        controller.ouvrirEspaceMedecin(medecin, patients);
-    }
 }
