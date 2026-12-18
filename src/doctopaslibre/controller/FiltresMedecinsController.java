@@ -1,4 +1,4 @@
-package doctopaslibre.controller.patientplus;
+package doctopaslibre.controller;
 
 import doctopaslibre.model.Disponibilite;
 import doctopaslibre.model.MedecinSpecialite;
@@ -20,7 +20,7 @@ public class FiltresMedecinsController {
                                           LocalTime debut, LocalTime fin, Set<String> specialites) {
         List<MedecinSpecialite> resultat = new ArrayList<>();
         for (MedecinSpecialite ms : medecins) {
-            if (ms.isActif() && aLaBonneSpecialite(ms, specialites) && aUnCreneau(ms, jours, debut, fin)) {
+            if (ms.isActif() && aLaBonneSpecialite(ms, specialites) ) { // && aUnCreneau(ms, jours, debut, fin) 
                 resultat.add(ms);
             }
         }
@@ -31,6 +31,9 @@ public class FiltresMedecinsController {
         return specialites.isEmpty() || specialites.contains(ms.getSpecialite().getCode());
     }
 
+    /*
+     * Vérifie si le médecin a un créneau correspondant aux critères donnés.
+     *
     private boolean aUnCreneau(MedecinSpecialite ms, Set<DayOfWeek> jours, LocalTime debut, LocalTime fin) {
         for (Disponibilite d : ms.getDisponibilites()) {
             if (d.correspond(jours, debut, fin)) {
@@ -38,5 +41,5 @@ public class FiltresMedecinsController {
             }
         }
         return false;
-    }
+    }*/
 }
