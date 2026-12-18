@@ -29,7 +29,7 @@ public class MainFrame extends JFrame {
     public MainFrame() {
         super("DoctoPasLibre");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1050, 760);
+        setSize(1280, 860);
         setMinimumSize(new java.awt.Dimension(780, 680));
         setLocationRelativeTo(null);
 

@@ -8,6 +8,7 @@ import javax.swing.SwingUtilities;
 
 public class App {
     public static void main(String[] args) {
+
         SwingUtilities.invokeLater(() -> {
             CompteController compteController = new CompteController();
             MainFrame mainFrame = new MainFrame();
@@ -16,5 +17,7 @@ public class App {
             mainFrame.setController(appController);
             mainFrame.setVisible(true);
         });
-    }
+
+    }        
+
 }
