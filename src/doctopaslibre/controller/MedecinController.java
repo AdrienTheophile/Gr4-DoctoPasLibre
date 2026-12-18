@@ -1,23 +1,23 @@
 
 package doctopaslibre.controller;
 
-import java.util.Scanner;
-import java.util.List;
-import java.util.ArrayList;
-import java.time.LocalDate;
-
+import doctopaslibre.model.Cardiologie;
+import doctopaslibre.model.Chirurgie;
+import doctopaslibre.model.Dermatologie;
 import doctopaslibre.model.Medecin;
 import doctopaslibre.model.MedecinSpecialite;
-import doctopaslibre.model.Specialite;
-import doctopaslibre.model.Cardiologie;
-import doctopaslibre.model.Dermatologie;
-import doctopaslibre.model.Chirurgie;
-import doctopaslibre.model.Patient;
-import doctopaslibre.model.Ordonnance;
 import doctopaslibre.model.Medicament;
-
+import doctopaslibre.model.Ordonnance;
+import doctopaslibre.model.Patient;
+import doctopaslibre.model.PolitiqueAnnulation;
+import doctopaslibre.model.Specialite;
 import doctopaslibre.model.enums.Orientation;
 import doctopaslibre.model.enums.StatutVerification;
+import doctopaslibre.model.enums.TypePolitique;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
 public class MedecinController {
 
@@ -667,6 +667,91 @@ public class MedecinController {
         }
     }
 
+    // Afficher la politique d'annulation actuelle
+    public void afficherPolitiqueAnnulation() {
+        PolitiqueAnnulation politique = medecin.getPolitiqueAnnulation();
+
+        if (politique == null) {
+            System.out.println("Aucune politique definie");
+        } else {
+            System.out.println("Type : " + politique.getType());
+
+            if (politique.getType() == TypePolitique.DELAI) {
+                System.out.println("Delai : "
+                    + politique.getDelaiHeures() + " heures");
+            }
+        }
+    }
+
+    // Definir ou modifier la politique d'annulation
+    public void modifierPolitiqueAnnulation() {
+
+        System.out.println("1. Delai");
+        System.out.println("2. Blocage manuel");
+        System.out.println("0. Retour");
+        System.out.print("Votre choix : ");
+
+        String choix = scanner.nextLine().trim();
+
+        if (choix.equals("1")) {
+            System.out.print("Delai en heures : ");
+
+            try {
+                int delai = Integer.parseInt(scanner.nextLine().trim());
+
+                if (delai >= 0) {
+                    PolitiqueAnnulation politique =
+                        new PolitiqueAnnulation(TypePolitique.DELAI, delai);
+
+                    medecin.setPolitiqueAnnulation(politique);
+                    System.out.println("Politique enregistree");
+                } else {
+                    System.out.println("Delai invalide");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Veuillez saisir un nombre entier");
+            }
+
+        } else if (choix.equals("2")) {
+
+            PolitiqueAnnulation politique =
+                new PolitiqueAnnulation(TypePolitique.BLOCAGE, 0);
+
+            medecin.setPolitiqueAnnulation(politique);
+            System.out.println("Politique enregistree");
+
+        } else if (!choix.equals("0")) {
+            System.out.println("Choix invalide");
+        }
+    }
+
+    // Menu de gestion de la politique d'annulation
+    public void menuPolitiqueAnnulation() {
+
+        String choix = "";
+
+        while (!choix.equals("0")) {
+
+            System.out.println("\n--- Politique d'annulation ---");
+            System.out.println("1. Consulter ma politique");
+            System.out.println("2. Modifier ma politique");
+            System.out.println("0. Retour");
+            System.out.print("Votre choix : ");
+
+            choix = scanner.nextLine().trim();
+
+            if (choix.equals("1")) {
+                afficherPolitiqueAnnulation();
+
+            } else if (choix.equals("2")) {
+                modifierPolitiqueAnnulation();
+
+            } else if (!choix.equals("0")) {
+                System.out.println("Choix invalide");
+            }
+        }
+    }
+
 
     // ========================================
     // MENU PRINCIPAL DU MEDECIN
@@ -687,6 +772,7 @@ public class MedecinController {
             System.out.println("3. Renseigner mes coordonnees bancaires");
             System.out.println("4. Rediger une ordonnance numerique");
             System.out.println("5. Consulter mes ordonnances redigees");
+            System.out.println("6. Gerer ma politique d'annulation");
             System.out.println("0. Quitter");
 
             System.out.print("Votre choix : ");
@@ -711,6 +797,10 @@ public class MedecinController {
             } else if (choix.equals("5")) {
 
                 afficherOrdonnances();
+
+            } else if (choix.equals("6")) {
+                
+                menuPolitiqueAnnulation();
 
             } else if (choix.equals("0")) {
 

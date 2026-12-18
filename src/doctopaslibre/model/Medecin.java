@@ -7,6 +7,7 @@ public class Medecin extends Personnel {
 
     private List<MedecinSpecialite> specialites;
     private List<Ordonnance> ordonnances;
+    private PolitiqueAnnulation politiqueAnnulation;
 
     // Constructeur du medecin
     public Medecin(int id, String nom, String prenom,
@@ -21,6 +22,16 @@ public class Medecin extends Personnel {
         // Initialiser les listes
         this.specialites = new ArrayList<>();
         this.ordonnances = new ArrayList<>();
+    }
+
+    // Consulter la politique d'annulation du médecin
+    public PolitiqueAnnulation getPolitiqueAnnulation() {
+        return this.politiqueAnnulation;
+    }
+
+    // Définir la politique d'annulation du médecin
+    public void setPolitiqueAnnulation(PolitiqueAnnulation politiqueAnnulation) {
+        this.politiqueAnnulation = politiqueAnnulation;
     }
 
     @Override
