@@ -3,8 +3,6 @@ package doctopaslibre.controller;
 import doctopaslibre.model.Medecin;
 import doctopaslibre.model.Patient;
 import doctopaslibre.view.MainFrame;
-import java.util.List;
-import java.util.Scanner;
 
 /*
  * Contrôleur principal reliant la vue Swing aux contrôleurs métier.
@@ -54,5 +52,28 @@ public class AppController {
     public void deconnecter() {
         compteController.deconnecter();
         afficherAccueil();
+    }
+
+    // Recuperer le controller du medecin actuellement connecte
+    public MedecinController getMedecinController() {
+
+        if (compteController.getUtilisateurConnecte()
+                instanceof Medecin medecin) {
+
+            return new MedecinController(
+                medecin,
+                compteController.listerParType(Patient.class)
+            );
+        }
+
+        return null;
+    }
+
+    // Afficher l'espace des specialites du medecin
+    public void afficherSpecialites() {
+
+        if (getMedecinController() != null) {
+            mainFrame.afficherEcran(MainFrame.ECRAN_SPECIALITES);
+        }
     }
 }

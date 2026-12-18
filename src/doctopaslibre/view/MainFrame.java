@@ -1,10 +1,9 @@
 package doctopaslibre.view;
 
 import doctopaslibre.controller.AppController;
-
+import java.awt.CardLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import java.awt.CardLayout;
 
 /**
  * Fenêtre principale utilisant un CardLayout pour basculer entre les écrans.
@@ -26,10 +25,14 @@ public class MainFrame extends JFrame {
     private final EspaceConnectePanel espaceConnectePanel = new EspaceConnectePanel();
     private final ProfilPanel profilPanel = new ProfilPanel();
 
+    public static final String ECRAN_SPECIALITES = "SPECIALITES";
+
+    private final SpecialitesPanel specialitesPanel = new SpecialitesPanel();
+
     public MainFrame() {
         super("DoctoPasLibre");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1280, 860);
+        setSize(1280, 720);
         setMinimumSize(new java.awt.Dimension(780, 680));
         setLocationRelativeTo(null);
 
@@ -39,6 +42,7 @@ public class MainFrame extends JFrame {
         container.add(espaceConnectePanel, ECRAN_ESPACE_CONNECTE);
         container.add(profilPanel, ECRAN_PROFIL);
         add(container);
+        container.add(specialitesPanel, ECRAN_SPECIALITES);
     }
 
     public void setController(AppController controller) {
@@ -47,6 +51,7 @@ public class MainFrame extends JFrame {
         connexionPanel.setController(controller);
         espaceConnectePanel.setController(controller);
         profilPanel.setController(controller);
+        specialitesPanel.setController(controller);
     }
 
     public void afficherEcran(String nomEcran) {
