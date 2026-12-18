@@ -1,6 +1,8 @@
 package doctopaslibre.model;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Patient extends Utilisateur{
     private String adresse;
@@ -12,6 +14,7 @@ public class Patient extends Utilisateur{
     private LocalDateTime dateConsentementSante;
     private AbonnementSantePlus abonnement;
     private BlocagePatient blocage;
+    private List<DocumentMedical> documents=new ArrayList<>();
 
     public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adresse,double latitude, double longitude, String numeroSecu, String mutuelle, String iban, AbonnementSantePlus abonnement, BlocagePatient blocage) {
         super(ID,nom,prenom,email,motDePasseHash);
@@ -51,8 +54,12 @@ public class Patient extends Utilisateur{
         return blocage != null;
     }
 
+    public List<DocumentMedical> getDocument(){return documents;}
+    public void ajouterDocument(DocumentMedical document){documents.add(document);}
+
     @Override
     public String getType(){return "Patient";}
+
 
 
 }
