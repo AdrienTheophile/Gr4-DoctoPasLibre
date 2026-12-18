@@ -10,8 +10,8 @@ public class Moderateur extends Utilisateur{
 
     public void accepterVerification( Personnel p) {
 
-        if ( !p.getStatut().equals(StatutVerification.VERIFIE)) {   
-            p.setStatut( StatutVerification.VERIFIE);
+        if ( !p.getStatut().equals(StatutVerification.VALIDE)) {   
+            p.setStatut( StatutVerification.VALIDE);
             System.out.println("Staut du personnel " + p.getNom() + " " + p.getPrenom() + " -> Accepté");
         } else 
             System.out.println("Mauvais statut !");
