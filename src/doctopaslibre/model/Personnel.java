@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Personnel extends Utilisateur {
+
     private String numeroRpps;
     private String adresse;
     private String iban;
@@ -14,19 +15,20 @@ public abstract class Personnel extends Utilisateur {
     private List<String> justificatifs;
 
     // Constructeurs
-    public Personnel(int id, String nom, String prenom,
-        String email, String numeroRpps, String adresse,
-        double tarifConsultation, int dureeConsultationMin) {
+    public Personnel(int id, String numeroRpps, String nom, String prenom, String email, String mdp) {
+        super(id, nom, prenom, email, mdp);
+        this.numeroRpps = numeroRpps;
+        this.statut = StatutVerification.EN_ATTENTE;
+        this.justificatifs = new ArrayList<>();
+    }
 
-    super(id, nom, prenom, email);
-
-    this.numeroRpps = numeroRpps;
-    this.adresse = adresse;
-    this.tarifConsultation = tarifConsultation;
-    this.dureeConsultationMin = dureeConsultationMin;
-    this.statut = StatutVerification.EN_ATTENTE;
-    this.justificatifs = new ArrayList<>();
-}
+    public Personnel(int id, String numeroRpps, String nom, String prenom, String email, String adresse, String mdp) {
+        super(id, nom, prenom, email, mdp);
+        this.numeroRpps = numeroRpps;
+        this.adresse = adresse;
+        this.statut = StatutVerification.EN_ATTENTE;
+        this.justificatifs = new ArrayList<>();
+    }
 
     // Getters et Setters
     public String getNumeroRpps() {
@@ -43,7 +45,7 @@ public abstract class Personnel extends Utilisateur {
     }
     
     public void setIban(String iban) {
-    this.iban = iban;
+        this.iban = iban;
     }
     public StatutVerification getStatut() {
         return statut;
@@ -69,14 +71,16 @@ public abstract class Personnel extends Utilisateur {
     public List<String> getJustificatifs() {
         return new ArrayList<>(justificatifs);
     }
+
     // Méthode pour supprimer tous les justificatifs
     public void supprimerJustificatifs() {
-    this.justificatifs.clear();
+        this.justificatifs.clear();
     }
+
     // Méthode pour fournir un justificatif
     public void fournirJustificatif(String justificatif) {
-    this.justificatifs.add(justificatif);
-}
+        this.justificatifs.add(justificatif);
+    }
 
 
 }

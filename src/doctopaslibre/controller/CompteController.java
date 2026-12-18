@@ -5,7 +5,6 @@ import doctopaslibre.model.Moderateur;
 import doctopaslibre.model.Patient;
 import doctopaslibre.model.Personnel;
 import doctopaslibre.model.Utilisateur;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;

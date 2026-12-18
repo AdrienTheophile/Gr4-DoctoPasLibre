@@ -10,14 +10,8 @@ public class Medecin extends Personnel {
     private PolitiqueAnnulation politiqueAnnulation;
 
     // Constructeur du medecin
-    public Medecin(int id, String nom, String prenom,
-                   String email, String numeroRpps,
-                   String adresse, double tarifConsultation,
-                   int dureeConsultationMin) {
-
-        super(id, nom, prenom, email, numeroRpps,
-              adresse, tarifConsultation,
-              dureeConsultationMin);
+    public Medecin(int id, String numeroRpps, String nom, String prenom, String email, String mdp) {
+        super(id, numeroRpps, nom, prenom, email, mdp);
 
         // Initialiser les listes
         this.specialites = new ArrayList<>();
