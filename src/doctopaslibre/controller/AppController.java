@@ -1,6 +1,10 @@
 package doctopaslibre.controller;
 
+import doctopaslibre.model.Medecin;
+import doctopaslibre.model.Patient;
 import doctopaslibre.view.MainFrame;
+import java.util.List;
+import java.util.Scanner;
 
 /*
  * Contrôleur principal reliant la vue Swing aux contrôleurs métier.
