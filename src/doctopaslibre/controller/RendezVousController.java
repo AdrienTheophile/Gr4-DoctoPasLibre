@@ -26,7 +26,7 @@ public class PatientController {
         List<Medecin> resultat = new ArrayList<Medecin>();
 
         for (Medecin m : medecins) {
-            double distance = CalculDistance(longitude,latitude, m.getLongitude(),m.getLatitude());
+            double distance = CalculDistance(longitude,latitude, coordonnees[0],coordonnees[1]);
 
             if (distance <= rayon) {
                 resultat.add(m);
@@ -137,11 +137,6 @@ public class PatientController {
         rdv.setStatut(StatutRdv.ANNULE);
 
         return true;
-
-
-
-
     }
-
 
 }

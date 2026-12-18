@@ -3,7 +3,7 @@ package doctopaslibre.model;
 import java.time.LocalDateTime;
 
 public class Patient extends Utilisateur{
-    private String adress;
+    private String adresse;
     private double latitude;
     private double longitude;
     private String numeroSecu;
@@ -13,18 +13,18 @@ public class Patient extends Utilisateur{
     private AbonnementSantePlus abonnement;
     private BlocagePatient blocage;
 
-    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adress, double latitude, double longitude, String numeroSecu, String mutuelle, String iban, AbonnementSantePlus abonnement, BlocagePatient blocage) {
+    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adresse,double latitude, double longitude, String numeroSecu, String mutuelle, String iban, AbonnementSantePlus abonnement, BlocagePatient blocage) {
         super(ID,nom,prenom,email,motDePasseHash);
     }
 
-    public String getAdress(){return this.adress;}
-    public void setAdress(String adress){this.adress=adress;}
+    public String getAdresse(){return this.adresse;}
+    public void setAdresse(String adresse){this.adresse=adresse;}
 
     public double getLatitude() {return this.latitude;}
     public void setLatitude(double latitude){this.latitude=latitude;}
 
-    public void setlongitute(double longtitude) {this.longitude=longtitude;}
-    public double getlongitute(){return this.longitude;}
+    public void setLongitute(double longtitude) {this.longitude=longtitude;}
+    public double getLongitute(){return this.longitude;}
 
     public String getNumeroSecu() {return this.numeroSecu;}
     public void setNumeroSecu(String numeroSecu) {this.numeroSecu = numeroSecu;}
