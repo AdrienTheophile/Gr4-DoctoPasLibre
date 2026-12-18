@@ -16,7 +16,7 @@ public class Patient extends Utilisateur{
     private BlocagePatient blocage;
     private List<DocumentMedical> documents=new ArrayList<>();
 
-    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adresse,double latitude, double longitude, String numeroSecu, String mutuelle, String iban, AbonnementSantePlus abonnement, BlocagePatient blocage) {
+    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash) {
         super(ID,nom,prenom,email,motDePasseHash);
     }
 
