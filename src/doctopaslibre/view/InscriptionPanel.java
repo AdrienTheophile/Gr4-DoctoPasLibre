@@ -21,7 +21,7 @@ public class InscriptionPanel extends JPanel {
 
     private AppController controller;
 
-    private final JComboBox<String> comboRole = new JComboBox<>(new String[]{"Patient", "Modérateur", "Médecin"});
+    private final JComboBox<String> comboRole = new JComboBox<>(new String[]{"Patient", "Médecin"});
     private final JTextField champRpps = Theme.creerChampTexte();
     private final JLabel labelRpps = Theme.creerLabelChamp("RPPS (11 chiffres)");
     private final JTextField champNom = Theme.creerChampTexte();
@@ -136,8 +136,6 @@ public class InscriptionPanel extends JPanel {
         Utilisateur cree;
         if ("Patient".equals(role)) {
             cree = cc.creerPatient(nom, prenom, email, mdp);
-        } else if ("Modérateur".equals(role)) {
-            cree = cc.creerModerateur(nom, prenom, email, mdp);
         } else {
             cree = cc.creerMedecin(rpps, nom, prenom, email, mdp);
         }

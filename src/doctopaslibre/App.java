@@ -11,6 +11,10 @@ public class App {
 
         SwingUtilities.invokeLater(() -> {
             CompteController compteController = new CompteController();
+
+            //création du modératuer par défaut
+            compteController.creerModerateur("Admin", "Modo", "modo@doctopaslibre.fr", "Admin1234!");
+
             MainFrame mainFrame = new MainFrame();
             AppController appController = new AppController(mainFrame, compteController);
 
