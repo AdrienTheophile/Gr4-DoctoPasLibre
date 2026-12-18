@@ -1,27 +1,33 @@
 package doctopaslibre.model;
+
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Patient extends Utilisateur{
-    private String adress;
+    private String adresse;
     private double latitude;
-    private double longitute;
+    private double longitude;
     private String numeroSecu;
     private String mutuelle;
     private String iban;
     private LocalDateTime dateConsentementSante;
+    private AbonnementSantePlus abonnement;
+    private BlocagePatient blocage;
+    private List<DocumentMedical> documents=new ArrayList<>();
 
-    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adress, double latitude, double longitute, String numeroSecu, String mutuelle, String iban) {
+    public Patient(int ID, String nom, String prenom, String email, String motDePasseHash, String adresse,double latitude, double longitude, String numeroSecu, String mutuelle, String iban, AbonnementSantePlus abonnement, BlocagePatient blocage) {
         super(ID,nom,prenom,email,motDePasseHash);
     }
 
-    public String getAdress(){return this.adress;}
-    public void setAdress(String adress){this.adress=adress;}
+    public String getAdresse(){return this.adresse;}
+    public void setAdresse(String adresse){this.adresse=adresse;}
 
     public double getLatitude() {return this.latitude;}
     public void setLatitude(double latitude){this.latitude=latitude;}
 
-    public void setlongitute(double longtitude) {this.longitute=longtitude;}
-    public double getlongitute(){return this.longitute;}
+    public void setLongitute(double longtitude) {this.longitude=longtitude;}
+    public double getLongitute(){return this.longitude;}
 
     public String getNumeroSecu() {return this.numeroSecu;}
     public void setNumeroSecu(String numeroSecu) {this.numeroSecu = numeroSecu;}
@@ -35,16 +41,24 @@ public class Patient extends Utilisateur{
     public LocalDateTime getDateConsentementSante() {return this.dateConsentementSante;}
     public void setDateConsentementSante(LocalDateTime dateConsentementSante) {this.dateConsentementSante = dateConsentementSante;}
 
+    public AbonnementSantePlus getAbonnement(){return this.abonnement;}
+    public void setAbonnement(AbonnementSantePlus abonnement){this.abonnement=abonnement;}
+
+    public BlocagePatient getBlocage() {return blocage;}
+    public void setBlocage(BlocagePatient blocage) {this.blocage = blocage;}
+
     public boolean estSantePlus(){
-        return estAbonnement();
+        return abonnement!=null && abonnement.estActif();
+    }
+    public boolean estBloque() {
+        return blocage != null;
     }
 
+    public List<DocumentMedical> getDocuments(){return documents;}
+    public void ajouterDocument(DocumentMedical document){documents.add(document);}
 
-
-
-
-
-
+    @Override
+    public String getType(){return "Patient";}
 
 
 

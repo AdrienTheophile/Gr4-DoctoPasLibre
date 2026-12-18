@@ -15,8 +15,8 @@ public class TestPS2Plus {
 
     public static void main(String[] args) {
         DocumentsController c = new DocumentsController();
-        Patient p = new Patient(1, "Dupont", "Marie", "marie@test.fr", "hash");
-
+        Patient p = new Patient(1, "Dupont", "Marie", "marie@test.fr", "hash",
+        "", 0, 0, "", "", "", null, null);
         System.out.println("Accès sans abonnement : " + c.verifierAcces(p));
 
         p.setAbonnement(new AbonnementSantePlus(LocalDate.now(), LocalDate.now().plusMonths(1), 9.99));
